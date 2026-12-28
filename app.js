@@ -144,6 +144,8 @@
   async function api(path, opts) {
     opts = opts || {};
     const headers = { "Content-Type": "application/json" };
+    // Pinggy показывает страницу-предупреждение браузерам; этот заголовок её отключает.
+    if (API_BASE) headers["X-Pinggy-No-Screen"] = "1";
     if (tg && tg.initData) headers["X-Tg-Init-Data"] = tg.initData;
     let res;
     try {
